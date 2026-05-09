@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EB-5 DS-260 Document Tracker — Chakravarthy Family</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 24px;
+    background: #f7f8fa;
+    color: #1a1a1a;
+    line-height: 1.5;
+  }
+  h1 { font-size: 24px; margin: 0 0 4px; color: #0b3d91; }
+  h2 { font-size: 18px; margin: 28px 0 10px; color: #0b3d91; border-bottom: 2px solid #0b3d91; padding-bottom: 4px; }
+  h3 { font-size: 16px; margin: 16px 0 8px; }
+  .subtitle { color: #555; font-size: 14px; margin-bottom: 16px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .banner {
+    background: #fff8e1;
+    border-left: 4px solid #f9a825;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-size: 13.5px;
+  }
+  .banner strong { color: #b26a00; }
+
+  .alert {
+    background: #ffebee;
+    border-left: 4px solid #c62828;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+    font-size: 13.5px;
+  }
+  .alert strong { color: #b71c1c; }
+
+  .info {
+    background: #e3f2fd;
+    border-left: 4px solid #1565c0;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+    font-size: 13.5px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 16px 0 24px;
+  }
+  .summary-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .summary-card .name { font-weight: 600; font-size: 15px; color: #0b3d91; }
+  .summary-card .role { font-size: 12px; color: #666; margin-bottom: 8px; }
+  .progress-bar {
+    background: #eee;
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .progress-fill {
+    background: #2e7d32;
+    height: 100%;
+    transition: width 0.3s ease;
+  }
+  .progress-text { font-size: 12px; color: #555; margin-top: 4px; }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 2px solid #ddd;
+    margin-bottom: 0;
+  }
+  .tab {
+    padding: 10px 16px;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+  }
+  .tab.active {
+    background: #fff;
+    color: #0b3d91;
+    border-color: #ddd;
+    margin-bottom: -2px;
+    border-bottom: 2px solid #fff;
+  }
+  .tab:hover:not(.active) { background: #e8e8e8; }
+  .tab-panel {
+    display: none;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-top: none;
+    padding: 20px;
+    border-radius: 0 0 8px 8px;
+  }
+  .tab-panel.active { display: block; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+  }
+  th {
+    background: #f5f7fb;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #ddd;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  tr:hover td { background: #fafafa; }
+  td.checkbox-cell { width: 40px; text-align: center; }
+  td.doc-name { font-weight: 500; min-width: 200px; }
+  td.notes { color: #555; font-size: 13px; }
+  td.status-cell { width: 110px; }
+  .status-select {
+    padding: 4px 6px;
+    font-size: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    width: 100%;
+  }
+  .status-select.s-needed { background: #ffebee; }
+  .status-select.s-progress { background: #fff8e1; }
+  .status-select.s-done { background: #e8f5e9; }
+  .status-select.s-na { background: #f0f0f0; color: #888; }
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+  .doc-row.completed td.doc-name { text-decoration: line-through; color: #888; }
+
+  .legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 8px 0 16px;
+    font-size: 12px;
+  }
+  .legend-item {
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+  .l-needed { background: #ffebee; color: #b71c1c; }
+  .l-progress { background: #fff8e1; color: #b26a00; }
+  .l-done { background: #e8f5e9; color: #1b5e20; }
+  .l-na { background: #f0f0f0; color: #555; }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  button {
+    padding: 8px 14px;
+    background: #0b3d91;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  button:hover { background: #082c6b; }
+  button.secondary { background: #fff; color: #0b3d91; border: 1px solid #0b3d91; }
+  button.secondary:hover { background: #e8eef8; }
+  button.danger { background: #fff; color: #c62828; border: 1px solid #c62828; }
+  button.danger:hover { background: #ffebee; }
+
+  .footnote {
+    font-size: 12px;
+    color: #666;
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+  }
+
+  .doc-input {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+  .mini-btn {
+    display: inline-block;
+    padding: 4px 8px;
+    background: #fff;
+    color: #0b3d91;
+    border: 1px solid #0b3d91;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+  }
+  .mini-btn:hover { background: #e8eef8; }
+  .mini-btn.danger { color: #c62828; border-color: #c62828; }
+  .mini-btn.danger:hover { background: #ffebee; }
+  .upload-label { display: inline-block; cursor: pointer; }
+
+  @media print {
+    .tab { display: none; }
+    .tab-panel { display: block !important; page-break-after: always; }
+    .actions, .danger { display: none; }
+    body { padding: 8px; background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>EB-5 DS-260 Document Submission Tracker</h1>
+  <p class="subtitle">Chakravarthy family — I-526E (Rural) approved · NVC fee paid · DS-260 submission window</p>
+
+  <div class="banner">
+    <strong>About this tracker:</strong> Each family member has their own checklist. Click checkboxes as you collect each document, change status from the dropdown, attach a file (or paste a OneDrive/Drive link), and add notes. <strong>Your progress and uploaded files are saved automatically in this browser</strong>, so you can close and reopen the page anytime.
+  </div>
+
+  <div class="alert">
+    <strong>About file uploads — please read.</strong> Files you attach here are stored <strong>inside your browser only</strong> (using IndexedDB, a built-in browser database). They are <strong>not</strong> uploaded to any server, not shared with other devices or people, and will be lost if you clear browser data. For files you want to share with your attorney or family, paste a OneDrive / Google Drive / Dropbox link in the "Cloud link" column instead — that's the truly shareable option.
+  </div>
+
+  <div class="alert">
+    <strong>Important — please verify with your immigration attorney before submitting.</strong> This list reflects standard US Department of State / NVC guidance for EB-5 immigrant visa processing through a US Consulate. Specific requirements can change and may differ for your case. Always cross-check with the official Singapore US Embassy IV unit instructions and your attorney.
+  </div>
+
+  <h2>Family Snapshot</h2>
+  <div class="summary-grid" id="summaryGrid"></div>
+
+  <div class="info">
+    <strong>Critical case-specific considerations:</strong>
+    <ul style="margin: 8px 0 0 20px; padding: 0;">
+      <li><strong>Urvi is 21</strong> — she risks "aging out" of derivative child status. EB-5 has CSPA (Child Status Protection Act) protection that may lock her age at I-526E filing. <strong>Confirm CSPA age calculation with your attorney immediately.</strong> Her DS-260 must be filed before she ages out.</li>
+      <li><strong>Urvi & Mira are in the US on F-1</strong> — they have a choice: (a) consular process at Singapore embassy with the family, or (b) file Form I-485 Adjustment of Status (AOS) inside the US. Decide soon — the path affects which documents are needed and travel logistics.</li>
+      <li><strong>Singapore is the principal's interview post</strong> — derivatives generally interview at the same post, but exceptions exist if legally residing elsewhere. Preeti (India) may need to travel to Singapore for the interview.</li>
+      <li><strong>All foreign-language documents</strong> (Hindi, Tamil, etc.) must include certified English translations.</li>
+      <li><strong>Police Clearance Certificates (PCCs)</strong> are required from every country where each applicant lived for 6+ months since age 16. Validity is typically 2 years; from current residence it must be issued after the most recent residence stretch.</li>
+    </ul>
+  </div>
+
+  <div class="actions">
+    <button onclick="exportData()">Export progress (JSON)</button>
+    <button class="secondary" onclick="window.print()">Print / Save as PDF</button>
+    <button class="danger" onclick="resetAll()">Reset all checkboxes</button>
+  </div>
+
+  <h2>Document Checklists by Person</h2>
+  <div class="legend">
+    <span class="legend-item l-needed">Needed</span>
+    <span class="legend-item l-progress">In Progress</span>
+    <span class="legend-item l-done">Done</span>
+    <span class="legend-item l-na">N/A</span>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+
+  <h2>Universal Notes & Tips</h2>
+  <table>
+    <thead><tr><th style="width: 25%;">Topic</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Photo specs</strong></td><td>2 inches x 2 inches (51 mm x 51 mm), color, white background, taken within 6 months, no glasses. Bring 2 prints + digital copy uploaded to CEAC.</td></tr>
+      <tr><td><strong>Medical exam</strong></td><td>Must be done by a US Embassy-approved Panel Physician in the country of interview. <em>Do not do it before NVC schedules your interview.</em> Singapore panel physicians: check Singapore Embassy website for current list. Bring vaccination records.</td></tr>
+      <tr><td><strong>DS-260 confirmation</strong></td><td>After submitting DS-260 on CEAC, print the confirmation page (with barcode) for each applicant. NVC and the embassy will reference the confirmation number.</td></tr>
+      <tr><td><strong>Originals + copies</strong></td><td>Bring original civil documents to the interview AND submit photocopies/scans through CEAC. Originals are returned at the interview.</td></tr>
+      <tr><td><strong>Translations</strong></td><td>Any non-English document needs a certified English translation, with the translator's signed statement of competency.</td></tr>
+      <tr><td><strong>Name discrepancies</strong></td><td>If names differ across documents (e.g., maiden name on birth certificate), include affidavit of one-and-the-same-person + supporting documentation.</td></tr>
+      <tr><td><strong>Document validity</strong></td><td>Passports must be valid 6+ months beyond intended US entry. PCCs are typically valid 2 years. Medical exam validity is 6 months.</td></tr>
+      <tr><td><strong>Adoption papers (Srini)</strong></td><td>For US immigration, an adopted child relationship is recognized if: adoption was finalized before the child's 16th birthday AND the adoptive parent had legal + physical custody for at least 2 years. Bring the original final decree of adoption, plus certified English translation if not in English. Birth certificate may also still be required. Discuss with attorney how to document the relationship if there is any complexity (e.g., step-parent adoption, adoption from orphanage).</td></tr>
+      <tr><td><strong>Where files are stored here</strong></td><td>Files attached via "+ Attach file" live in this browser only (IndexedDB). They survive page reloads and computer restarts but are NOT shared. To share with attorney/family, paste a OneDrive / Google Drive / Dropbox link in the "Cloud link" column instead.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="footnote">
+    Tracker created {{TODAY}}. Data is stored locally in your browser (localStorage key: <code>ds260_tracker_v1</code>). To share with your spouse or attorney, use the Export button to download your progress as JSON, or print to PDF.
+    <br><br>
+    <strong>Official references:</strong> Travel.state.gov · NVC document checklist · Singapore US Embassy Immigrant Visa Unit · USCIS I-526E approval instructions.
+  </p>
+
+</div>
+
+<script>
+// ============== DATA MODEL ==============
+const TODAY = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+document.body.innerHTML = document.body.innerHTML.replace('{{TODAY}}', TODAY);
+
+const STORAGE_KEY = 'ds260_tracker_v1';
+
+const applicants = [
+  {
+    id: 'srini',
+    name: 'Srinivas Prasad Chakravarthy',
+    role: 'Principal Applicant (EB-5 investor)',
+    location: 'Singapore (work visa)',
+    interviewPost: 'US Embassy Singapore',
+    docs: [
+      { id: 'ds260', name: 'DS-260 confirmation page', notes: 'Print after online submission on CEAC. Includes confirmation barcode.', cat: 'Form' },
+      { id: 'passport', name: 'Valid passport', notes: 'Valid 6+ months beyond intended US entry. Bring original + photocopy of bio page.', cat: 'ID' },
+      { id: 'photos', name: 'Two US visa-style photos (2x2 in)', notes: 'White background, taken within 6 months. Also upload digital to CEAC.', cat: 'Photo' },
+      { id: 'birth_cert', name: 'Birth certificate', notes: 'Original + certified English translation if not in English.', cat: 'Civil' },
+      { id: 'adoption_papers', name: 'Adoption papers / final decree', notes: 'Required if Srini was legally adopted. Adoption must have been finalized before age 16 with 2+ years of legal & physical custody by the adoptive parent(s). Bring original decree + certified English translation. Discuss with attorney how this interacts with the birth certificate.', cat: 'Civil' },
+      { id: 'marriage_cert', name: 'Marriage certificate (to Preeti)', notes: 'Original + certified English translation.', cat: 'Civil' },
+      { id: 'pcc_india', name: 'Police Clearance — India', notes: 'From PSK / Indian embassy. Required if lived in India 6+ months since age 16.', cat: 'PCC' },
+      { id: 'pcc_singapore', name: 'Police Clearance — Singapore', notes: 'Certificate of Clearance from Singapore Police Force (SPF). Required as current resident.', cat: 'PCC' },
+      { id: 'pcc_other', name: 'Police Clearance — any other country lived 6+ months since 16', notes: 'List all such countries; one PCC each. Mark N/A if none.', cat: 'PCC' },
+      { id: 'i526e', name: 'I-526E approval notice (Form I-797)', notes: 'Copy of approval. NVC already has the original; bring a copy to interview.', cat: 'EB-5' },
+      { id: 'nvc_receipt', name: 'NVC fee payment receipts', notes: 'IV fee receipt (and DS-260 fee receipt if separate). Print from CEAC.', cat: 'EB-5' },
+      { id: 'investment_evidence', name: 'Investment evidence (source of funds, wires)', notes: 'Already filed with I-526E, but bring copies. Embassy may ask.', cat: 'EB-5' },
+      { id: 'medical', name: 'Medical exam (Singapore panel physician)', notes: 'Schedule AFTER interview is scheduled. Includes vaccinations record.', cat: 'Medical' },
+      { id: 'military', name: 'Military service records', notes: 'Required if served in any country\'s military. Mark N/A if never served.', cat: 'Civil' },
+      { id: 'court', name: 'Court / prison records', notes: 'Required only if ever arrested, charged, or convicted. Mark N/A otherwise.', cat: 'Civil' },
+      { id: 'name_change', name: 'Legal name change documents', notes: 'Affidavit if names differ across documents. Mark N/A if not applicable.', cat: 'Civil' },
+      { id: 'education', name: 'Educational diplomas / transcripts', notes: 'Sometimes requested for principal. Bring originals + copies.', cat: 'Optional' },
+      { id: 'employment', name: 'Employment records / work permit (Singapore)', notes: 'Singapore EP details, employment letter. Helpful supporting evidence.', cat: 'Optional' }
+    ]
+  },
+  {
+    id: 'preeti',
+    name: 'Preeti Shivane',
+    role: 'Spouse — Derivative Beneficiary',
+    location: 'India',
+    interviewPost: 'US Embassy Singapore (with principal)',
+    docs: [
+      { id: 'ds260', name: 'DS-260 confirmation page (her own)', notes: 'Each derivative files their own DS-260 under principal\'s case.', cat: 'Form' },
+      { id: 'passport', name: 'Valid passport', notes: 'Valid 6+ months past intended US entry.', cat: 'ID' },
+      { id: 'photos', name: 'Two US visa-style photos (2x2 in)', notes: 'Same specs as principal.', cat: 'Photo' },
+      { id: 'birth_cert', name: 'Birth certificate', notes: 'Original + certified English translation.', cat: 'Civil' },
+      { id: 'marriage_cert', name: 'Marriage certificate (to Srini)', notes: 'Same document as principal\'s — submit her copy.', cat: 'Civil' },
+      { id: 'pcc_india', name: 'Police Clearance — India', notes: 'Current residence + country of nationality. Required.', cat: 'PCC' },
+      { id: 'pcc_other', name: 'Police Clearance — any other country lived 6+ months since 16', notes: 'List all. Mark N/A if none.', cat: 'PCC' },
+      { id: 'medical', name: 'Medical exam (panel physician)', notes: 'Likely Singapore panel physician if interviewing in Singapore. Confirm with attorney whether India panel physician is acceptable.', cat: 'Medical' },
+      { id: 'prior_marriage', name: 'Divorce / death certificates from prior marriages', notes: 'Required only if prior marriage. Mark N/A otherwise.', cat: 'Civil' },
+      { id: 'military', name: 'Military service records', notes: 'Mark N/A if never served.', cat: 'Civil' },
+      { id: 'court', name: 'Court / prison records', notes: 'Required only if ever arrested/charged. Mark N/A otherwise.', cat: 'Civil' },
+      { id: 'name_change', name: 'Legal name change documents (e.g., maiden name)', notes: 'Affidavit if names differ across documents.', cat: 'Civil' },
+      { id: 'relationship_evidence', name: 'Evidence of bona fide marriage', notes: 'Photos, joint accounts, communication records — strengthens derivative claim.', cat: 'Optional' },
+      { id: 'travel_to_sgp', name: 'Plan travel to Singapore for interview', notes: 'Logistics: flights, accommodation, biometric appointment if separate.', cat: 'Logistics' }
+    ]
+  },
+  {
+    id: 'urvi',
+    name: 'Urvi Chakravarthy',
+    role: 'Daughter (age 21) — Derivative Beneficiary',
+    location: 'United States (F-1 student)',
+    interviewPost: 'TBD — Singapore (CP) OR file I-485 in US (AOS)',
+    docs: [
+      { id: 'cspa', name: 'CSPA age determination — confirm with attorney', notes: 'CRITICAL: At 21 she may age out. EB-5 CSPA may lock age at I-526E filing. Get written attorney confirmation before doing anything else.', cat: 'Legal' },
+      { id: 'cp_vs_aos', name: 'Decide: Consular Processing (Singapore) vs. AOS (US I-485)', notes: 'Affects ALL subsequent steps. Discuss tradeoffs with attorney: travel, OPT/F-1 status, timing.', cat: 'Legal' },
+      { id: 'ds260', name: 'DS-260 confirmation page (her own)', notes: 'Required if going CP route. If AOS, file I-485 instead.', cat: 'Form' },
+      { id: 'passport', name: 'Valid passport', notes: 'Valid 6+ months past intended US entry / re-entry.', cat: 'ID' },
+      { id: 'photos', name: 'Two US visa-style photos (2x2 in)', notes: 'Same specs.', cat: 'Photo' },
+      { id: 'birth_cert', name: 'Birth certificate (showing both parents)', notes: 'Critical to prove parent-child relationship to Srini.', cat: 'Civil' },
+      { id: 'pcc_india', name: 'Police Clearance — India', notes: 'Required if lived in India 6+ months since age 16.', cat: 'PCC' },
+      { id: 'pcc_us', name: 'Police Clearance — United States', notes: 'PCC generally NOT required from US for embassy processing (DOS does its own check). Confirm with attorney; FBI Identity History Summary may be useful.', cat: 'PCC' },
+      { id: 'pcc_other', name: 'Police Clearance — any other country lived 6+ months since 16', notes: 'List all. Mark N/A if none.', cat: 'PCC' },
+      { id: 'medical', name: 'Medical exam (panel physician at interview post)', notes: 'If CP in Singapore: Singapore panel physician. If AOS: USCIS-designated civil surgeon in US (Form I-693).', cat: 'Medical' },
+      { id: 'f1_records', name: 'F-1 records: I-20, I-94, visa stamp', notes: 'Bring current and prior I-20s, I-94 print-out, F-1 visa pages.', cat: 'Status' },
+      { id: 'school_records', name: 'School / university transcripts + enrollment proof', notes: 'Establishes US presence and good standing.', cat: 'Optional' },
+      { id: 'military', name: 'Military service records', notes: 'Mark N/A if never served.', cat: 'Civil' },
+      { id: 'court', name: 'Court / prison records', notes: 'Required only if ever arrested/charged. Mark N/A otherwise.', cat: 'Civil' },
+      { id: 'name_change', name: 'Legal name change documents', notes: 'Mark N/A if not applicable.', cat: 'Civil' },
+      { id: 'travel_plan', name: 'Travel plan (if Singapore interview)', notes: 'Coordinate with F-1 status. Visa revalidation issues if leaving US mid-process.', cat: 'Logistics' }
+    ]
+  },
+  {
+    id: 'mira',
+    name: 'Mira Chakravarthy',
+    role: 'Daughter (age 18) — Derivative Beneficiary',
+    location: 'United States (F-1 student)',
+    interviewPost: 'TBD — Singapore (CP) OR file I-485 in US (AOS)',
+    docs: [
+      { id: 'cp_vs_aos', name: 'Decide: Consular Processing (Singapore) vs. AOS (US I-485)', notes: 'Same decision as Urvi. Confirm with attorney; the family can split paths if needed.', cat: 'Legal' },
+      { id: 'ds260', name: 'DS-260 confirmation page (her own)', notes: 'Required if going CP route.', cat: 'Form' },
+      { id: 'passport', name: 'Valid passport', notes: 'Valid 6+ months past intended US entry / re-entry.', cat: 'ID' },
+      { id: 'photos', name: 'Two US visa-style photos (2x2 in)', notes: 'Same specs.', cat: 'Photo' },
+      { id: 'birth_cert', name: 'Birth certificate (showing both parents)', notes: 'Critical to prove parent-child relationship to Srini.', cat: 'Civil' },
+      { id: 'pcc_india', name: 'Police Clearance — India', notes: 'Required if lived in India 6+ months since age 16. (At 18, this captures most of her adult life.)', cat: 'PCC' },
+      { id: 'pcc_us', name: 'Police Clearance — United States', notes: 'PCC generally NOT required from US (DOS does its own check). Confirm with attorney.', cat: 'PCC' },
+      { id: 'pcc_other', name: 'Police Clearance — any other country lived 6+ months since 16', notes: 'List all. Mark N/A if none.', cat: 'PCC' },
+      { id: 'medical', name: 'Medical exam (panel physician at interview post)', notes: 'CP: Singapore panel physician. AOS: US civil surgeon (Form I-693).', cat: 'Medical' },
+      { id: 'f1_records', name: 'F-1 records: I-20, I-94, visa stamp', notes: 'Bring current I-20, I-94 print-out, F-1 visa pages.', cat: 'Status' },
+      { id: 'school_records', name: 'School / university transcripts + enrollment proof', notes: 'Establishes US presence and good standing.', cat: 'Optional' },
+      { id: 'court', name: 'Court / prison records', notes: 'Required only if ever arrested/charged. Mark N/A otherwise.', cat: 'Civil' },
+      { id: 'name_change', name: 'Legal name change documents', notes: 'Mark N/A if not applicable.', cat: 'Civil' },
+      { id: 'travel_plan', name: 'Travel plan (if Singapore interview)', notes: 'Same considerations as Urvi.', cat: 'Logistics' }
+    ]
+  }
+];
+
+// ============== INDEXED DB FOR FILE STORAGE ==============
+const DB_NAME = 'ds260_files_db';
+const STORE = 'files';
+let _dbPromise = null;
+function openDB() {
+  if (_dbPromise) return _dbPromise;
+  _dbPromise = new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => { req.result.createObjectStore(STORE); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  return _dbPromise;
+}
+async function putBlob(key, blob) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(blob, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function getBlob(key) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readonly');
+    const req = tx.objectStore(STORE).get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function deleteBlob(key) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).delete(key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function clearAllBlobs() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+function formatBytes(bytes) {
+  if (!bytes && bytes !== 0) return '';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1024/1024).toFixed(1) + ' MB';
+}
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// ============== STATE ==============
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch(e) { return {}; }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function getDoc(applicantId, docId) {
+  if (!state[applicantId]) state[applicantId] = {};
+  if (!state[applicantId][docId]) state[applicantId][docId] = { status: 'needed', dateCollected: '', note: '', file: null, cloudLink: '' };
+  return state[applicantId][docId];
+}
+
+function setDoc(applicantId, docId, patch) {
+  const d = getDoc(applicantId, docId);
+  Object.assign(d, patch);
+  saveState();
+  renderSummary();
+}
+
+// ============== RENDER ==============
+function renderSummary() {
+  const grid = document.getElementById('summaryGrid');
+  grid.innerHTML = '';
+  applicants.forEach(a => {
+    const total = a.docs.length;
+    let done = 0;
+    a.docs.forEach(d => {
+      const st = getDoc(a.id, d.id).status;
+      if (st === 'done' || st === 'na') done++;
+    });
+    const pct = total === 0 ? 0 : Math.round(done / total * 100);
+    const card = document.createElement('div');
+    card.className = 'summary-card';
+    card.innerHTML = `
+      <div class="name">${a.name}</div>
+      <div class="role">${a.role}<br>${a.location}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width: ${pct}%"></div></div>
+      <div class="progress-text">${done} of ${total} complete (${pct}%)</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderTabs() {
+  const tabs = document.getElementById('tabs');
+  const panels = document.getElementById('panels');
+  tabs.innerHTML = '';
+  panels.innerHTML = '';
+
+  applicants.forEach((a, idx) => {
+    const tab = document.createElement('div');
+    tab.className = 'tab' + (idx === 0 ? ' active' : '');
+    tab.textContent = a.name.split(' ')[0];
+    tab.onclick = () => activateTab(idx);
+    tabs.appendChild(tab);
+
+    const panel = document.createElement('div');
+    panel.className = 'tab-panel' + (idx === 0 ? ' active' : '');
+    panel.id = 'panel-' + a.id;
+    panel.innerHTML = `
+      <h3>${a.name}</h3>
+      <p style="font-size: 13px; color: #555; margin: 0 0 4px;"><strong>Role:</strong> ${a.role}</p>
+      <p style="font-size: 13px; color: #555; margin: 0 0 4px;"><strong>Current location:</strong> ${a.location}</p>
+      <p style="font-size: 13px; color: #555; margin: 0 0 12px;"><strong>Interview post:</strong> ${a.interviewPost}</p>
+      <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th class="checkbox-cell">✓</th>
+            <th>Document</th>
+            <th style="width: 80px;">Category</th>
+            <th>Notes / Why</th>
+            <th style="width: 110px;">Status</th>
+            <th style="width: 130px;">Date collected</th>
+            <th style="width: 180px;">Your notes</th>
+            <th style="width: 180px;">File (browser only)</th>
+            <th style="width: 200px;">Cloud link (shareable)</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-${a.id}"></tbody>
+      </table>
+      </div>
+    `;
+    panels.appendChild(panel);
+
+    const tbody = panel.querySelector('tbody');
+    a.docs.forEach(doc => {
+      const docState = getDoc(a.id, doc.id);
+      const row = document.createElement('tr');
+      row.className = 'doc-row' + (docState.status === 'done' || docState.status === 'na' ? ' completed' : '');
+      const fileMeta = docState.file;
+      const fileCellHtml = fileMeta
+        ? `<div style="font-size: 12px;">
+             <div style="font-weight: 500; word-break: break-all;">${escapeHtml(fileMeta.name)}</div>
+             <div style="color: #777; font-size: 11px;">${formatBytes(fileMeta.size)}</div>
+             <div style="margin-top: 4px; display: flex; gap: 4px; flex-wrap: wrap;">
+               <button type="button" class="mini-btn" data-action="download" data-applicant="${a.id}" data-doc="${doc.id}">Download</button>
+               <button type="button" class="mini-btn danger" data-action="remove" data-applicant="${a.id}" data-doc="${doc.id}">Remove</button>
+             </div>
+           </div>`
+        : `<label class="upload-label">
+             <input type="file" class="doc-file" data-applicant="${a.id}" data-doc="${doc.id}" style="display:none;">
+             <span class="mini-btn">+ Attach file</span>
+           </label>`;
+      row.innerHTML = `
+        <td class="checkbox-cell"><input type="checkbox" ${docState.status === 'done' ? 'checked' : ''} data-applicant="${a.id}" data-doc="${doc.id}" class="doc-check"></td>
+        <td class="doc-name">${doc.name}</td>
+        <td><span style="font-size: 11px; padding: 2px 6px; background: #eef2ff; color: #3730a3; border-radius: 3px;">${doc.cat}</span></td>
+        <td class="notes">${doc.notes}</td>
+        <td class="status-cell">
+          <select class="status-select s-${docState.status}" data-applicant="${a.id}" data-doc="${doc.id}">
+            <option value="needed" ${docState.status==='needed'?'selected':''}>Needed</option>
+            <option value="progress" ${docState.status==='progress'?'selected':''}>In Progress</option>
+            <option value="done" ${docState.status==='done'?'selected':''}>Done</option>
+            <option value="na" ${docState.status==='na'?'selected':''}>N/A</option>
+          </select>
+        </td>
+        <td><input type="date" class="doc-input doc-date" value="${docState.dateCollected || ''}" data-applicant="${a.id}" data-doc="${doc.id}"></td>
+        <td><input type="text" class="doc-input doc-note" value="${(docState.note || '').replace(/"/g,'&quot;')}" placeholder="add note..." data-applicant="${a.id}" data-doc="${doc.id}"></td>
+        <td>${fileCellHtml}</td>
+        <td><input type="url" class="doc-input doc-cloud" value="${(docState.cloudLink || '').replace(/"/g,'&quot;')}" placeholder="paste OneDrive/Drive URL..." data-applicant="${a.id}" data-doc="${doc.id}">${docState.cloudLink ? `<a href="${escapeHtml(docState.cloudLink)}" target="_blank" rel="noopener" style="font-size: 11px; color: #0b3d91;">Open link &rarr;</a>` : ''}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  });
+
+  // Wire up events
+  document.querySelectorAll('.doc-check').forEach(cb => {
+    cb.addEventListener('change', e => {
+      const a = e.target.dataset.applicant;
+      const d = e.target.dataset.doc;
+      const newStatus = e.target.checked ? 'done' : 'needed';
+      setDoc(a, d, { status: newStatus });
+      // sync select
+      const sel = document.querySelector(`select.status-select[data-applicant="${a}"][data-doc="${d}"]`);
+      if (sel) {
+        sel.value = newStatus;
+        sel.className = 'status-select s-' + newStatus;
+      }
+      e.target.closest('tr').classList.toggle('completed', newStatus === 'done' || newStatus === 'na');
+    });
+  });
+  document.querySelectorAll('.status-select').forEach(sel => {
+    sel.addEventListener('change', e => {
+      const a = e.target.dataset.applicant;
+      const d = e.target.dataset.doc;
+      const v = e.target.value;
+      setDoc(a, d, { status: v });
+      e.target.className = 'status-select s-' + v;
+      // sync checkbox
+      const cb = document.querySelector(`input.doc-check[data-applicant="${a}"][data-doc="${d}"]`);
+      if (cb) cb.checked = (v === 'done');
+      e.target.closest('tr').classList.toggle('completed', v === 'done' || v === 'na');
+    });
+  });
+  document.querySelectorAll('.doc-date').forEach(inp => {
+    inp.addEventListener('change', e => {
+      setDoc(e.target.dataset.applicant, e.target.dataset.doc, { dateCollected: e.target.value });
+    });
+  });
+  document.querySelectorAll('.doc-note').forEach(inp => {
+    inp.addEventListener('change', e => {
+      setDoc(e.target.dataset.applicant, e.target.dataset.doc, { note: e.target.value });
+    });
+  });
+  document.querySelectorAll('.doc-cloud').forEach(inp => {
+    inp.addEventListener('change', e => {
+      setDoc(e.target.dataset.applicant, e.target.dataset.doc, { cloudLink: e.target.value });
+      renderTabs();
+      activateTab(applicants.findIndex(a => a.id === e.target.dataset.applicant));
+    });
+  });
+  document.querySelectorAll('.doc-file').forEach(inp => {
+    inp.addEventListener('change', async e => {
+      const a = e.target.dataset.applicant;
+      const d = e.target.dataset.doc;
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 50 * 1024 * 1024) {
+        if (!confirm('This file is over 50MB. Storing very large files in the browser may slow things down or hit storage limits. Continue?')) return;
+      }
+      const blobKey = a + '/' + d + '/' + Date.now() + '_' + file.name;
+      try {
+        await putBlob(blobKey, file);
+        setDoc(a, d, { file: { name: file.name, size: file.size, type: file.type, blobKey } });
+        renderTabs();
+        activateTab(applicants.findIndex(x => x.id === a));
+      } catch(err) {
+        alert('Could not save file: ' + err.message);
+      }
+    });
+  });
+  document.querySelectorAll('.mini-btn[data-action="download"]').forEach(btn => {
+    btn.addEventListener('click', async e => {
+      const a = e.target.dataset.applicant;
+      const d = e.target.dataset.doc;
+      const meta = getDoc(a, d).file;
+      if (!meta) return;
+      const blob = await getBlob(meta.blobKey);
+      if (!blob) { alert('File data not found in browser storage.'); return; }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = meta.name;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  });
+  document.querySelectorAll('.mini-btn[data-action="remove"]').forEach(btn => {
+    btn.addEventListener('click', async e => {
+      const a = e.target.dataset.applicant;
+      const d = e.target.dataset.doc;
+      const meta = getDoc(a, d).file;
+      if (!meta) return;
+      if (!confirm('Remove "' + meta.name + '" from browser storage? This cannot be undone.')) return;
+      await deleteBlob(meta.blobKey);
+      setDoc(a, d, { file: null });
+      renderTabs();
+      activateTab(applicants.findIndex(x => x.id === a));
+    });
+  });
+}
+
+function activateTab(idx) {
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+
+function exportData() {
+  // Strip blobKey (internal) but keep file metadata for human reference.
+  const exportState = {};
+  for (const aId in state) {
+    exportState[aId] = {};
+    for (const dId in state[aId]) {
+      const e = state[aId][dId];
+      exportState[aId][dId] = {
+        status: e.status,
+        dateCollected: e.dateCollected,
+        note: e.note,
+        cloudLink: e.cloudLink || '',
+        attachedFile: e.file ? { name: e.file.name, size: e.file.size, type: e.file.type } : null
+      };
+    }
+  }
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    note: 'File attachments are stored in browser IndexedDB and are NOT included in this export. Use per-row Download to retrieve them.',
+    state: exportState
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ds260_tracker_progress_' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+async function resetAll() {
+  if (confirm('Reset all checkboxes, statuses, dates, notes, AND remove all uploaded files from browser storage? This cannot be undone.')) {
+    state = {};
+    saveState();
+    try { await clearAllBlobs(); } catch(e) { console.warn('Could not clear file storage:', e); }
+    renderTabs();
+    renderSummary();
+  }
+}
+
+// Initial render
+renderTabs();
+renderSummary();
+</script>
+</body>
+</html>
